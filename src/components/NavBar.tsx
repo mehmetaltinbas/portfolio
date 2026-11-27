@@ -6,14 +6,16 @@ import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { isAdminActions } from '@/store/slices/is-admin.slice';
 import { ResponseBase } from '@/types/response/response-base';
 import { getInitials } from '@/utils/get-initials.util';
+import { Settings } from 'lucide-react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 
 export default function NavBar() {
     const dispatch = useAppDispatch();
     const isAdmin = useAppSelector((state) => state.isAdmin);
     const user = useAppSelector((state) => state.user);
     const pathname = usePathname();
+    const router = useRouter();
 
     const initials = getInitials(user.fullName) || '–';
 
@@ -24,7 +26,11 @@ export default function NavBar() {
             })
         ).json();
 
-        if (response.isSuccess) dispatch(isAdminActions.set(false));
+        if (!response.isSuccess) return;
+
+        dispatch(isAdminActions.set(false));
+        // Admin-only pages would be left showing to a visitor.
+        if (pathname.startsWith('/settings')) router.replace('/');
     }
 
     return (
@@ -73,6 +79,20 @@ export default function NavBar() {
                                 Sign out
                             </button>
                         </div>
+                    )}
+                    {isAdmin && (
+                        <Link
+                            href="/settings"
+                            aria-label="Settings"
+                            title="Settings"
+                            className={`w-[34px] h-[34px] flex items-center justify-center border rounded-lg transition-colors duration-150 shrink-0 ${
+                                pathname.startsWith('/settings')
+                                    ? 'border-text-primary text-text-primary'
+                                    : 'border-border-muted text-navbar-text hover:border-text-muted'
+                            }`}
+                        >
+                            <Settings size={16} />
+                        </Link>
                     )}
                     <ThemeToggle />
                 </div>
