@@ -18,6 +18,7 @@ export function TextInputDialog({
     title,
     label,
     initialValue,
+    placeholder,
     maxLength,
     confirmLabel = 'Save',
     onConfirm,
@@ -26,6 +27,7 @@ export function TextInputDialog({
     title: string;
     label?: string;
     initialValue: string;
+    placeholder?: string;
     maxLength?: number;
     confirmLabel?: string;
     onConfirm: (value: string) => Promise<boolean>;
@@ -91,6 +93,7 @@ export function TextInputDialog({
                             ref={inputRef}
                             value={value}
                             onChange={(event) => setValue(event.target.value)}
+                            placeholder={placeholder}
                             maxLength={maxLength}
                             disabled={isSaving}
                             enterKeyHint="done"
