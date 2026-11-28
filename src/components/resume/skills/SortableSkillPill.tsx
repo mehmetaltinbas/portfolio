@@ -49,11 +49,11 @@ export function SortableSkillPill({
     }
 
     return (
-        <div className='w-full flex justify-center items'>
+        <div className='w-full min-w-0 flex justify-center'>
             <span
                 ref={setNodeRef}
                 style={style}
-                className={`max-w-[220px] h-auto
+                className={`max-w-full sm:max-w-[220px] min-w-0 h-auto
                     px-2 py-1 sm:px-3 sm:py-1.5 bg-surface-tertiary text-text-secondary font-medium rounded-full border
                     text-xs ${skill.name.length > SKILL_NAME_CHAR_LIMIT / 2 ? '' : 'sm:text-sm'}
                     border-border-muted hover:bg-border-muted transition-colors flex items-center gap-0.5 sm:gap-1.5 select-none
@@ -62,7 +62,7 @@ export function SortableSkillPill({
             >
                 {isSaving || isEditing ? (
                     <button
-                        className="text-text-muted hover:text-text-tertiary transition-colors -ml-1"
+                        className="shrink-0 text-text-muted hover:text-text-tertiary transition-colors -ml-1"
                         aria-label={`Drag to reorder ${skill.name}`}
                         disabled={true}
                     >
@@ -72,7 +72,7 @@ export function SortableSkillPill({
                     <button
                         {...attributes}
                         {...listeners}
-                        className="cursor-grab active:cursor-grabbing text-text-muted hover:text-text-tertiary transition-colors -ml-1"
+                        className="shrink-0 cursor-grab active:cursor-grabbing text-text-muted hover:text-text-tertiary transition-colors -ml-1"
                         aria-label={`Drag to reorder ${skill.name}`}
                         style={{ touchAction: 'none' }}
                     >
@@ -88,10 +88,10 @@ export function SortableSkillPill({
                         onKeyDown={handleKeyDown}
                         maxLength={SKILL_NAME_CHAR_LIMIT}
                         disabled={isSaving}
-                        className="w-[100px] sm:w-[150px] min-w-0 bg-transparent outline-none border-b border-border-theme text-xs"
+                        className="w-[100px] sm:w-[150px] min-w-0 flex-1 bg-transparent outline-none border-b border-border-theme text-xs"
                     />
                 ) : (
-                    <p className='max-w-[115px] sm:max-w-[175px] truncate'>{skill.name}</p>
+                    <p className='min-w-0 sm:max-w-[175px] truncate' title={skill.name}>{skill.name}</p>
                 )}
 
                 {isEditing ? (

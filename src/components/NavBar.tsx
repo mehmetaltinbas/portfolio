@@ -1,5 +1,6 @@
 'use client';
 
+import { AdminMobileMenu } from '@/components/AdminMobileMenu';
 import ThemeToggle from '@/components/ThemeToggle';
 import { links } from '@/constants/links.constant';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
@@ -68,31 +69,36 @@ export default function NavBar() {
                 {/* Right — admin controls + theme toggle */}
                 <div className="flex items-center gap-2 sm:gap-3 shrink-0">
                     {isAdmin && (
-                        <div className="flex flex-col items-end gap-1 sm:flex-row sm:items-center sm:gap-3">
-                            <span className="font-mono text-[10px] font-semibold tracking-[0.14em] text-danger border border-danger rounded-[5px] px-[7px] py-[2px] sm:py-[3px]">
-                                ADMIN
-                            </span>
-                            <button
-                                onClick={signOut}
-                                className="font-mono text-xs text-danger hover:underline cursor-pointer shrink-0"
-                            >
-                                Sign out
-                            </button>
-                        </div>
-                    )}
-                    {isAdmin && (
-                        <Link
-                            href="/settings"
-                            aria-label="Settings"
-                            title="Settings"
-                            className={`w-[34px] h-[34px] flex items-center justify-center border rounded-lg transition-colors duration-150 shrink-0 ${
-                                pathname.startsWith('/settings')
-                                    ? 'border-text-primary text-text-primary'
-                                    : 'border-border-muted text-navbar-text hover:border-text-muted'
-                            }`}
-                        >
-                            <Settings size={16} />
-                        </Link>
+                        <>
+                            {/* Phones: everything admin behind one button, so the page links keep their room. */}
+                            <div className="sm:hidden">
+                                <AdminMobileMenu onSignOut={signOut} />
+                            </div>
+
+                            <div className="hidden sm:flex items-center gap-3">
+                                <span className="font-mono text-[10px] font-semibold tracking-[0.14em] text-danger border border-danger rounded-[5px] px-[7px] py-[3px]">
+                                    ADMIN
+                                </span>
+                                <button
+                                    onClick={signOut}
+                                    className="font-mono text-xs text-danger hover:underline cursor-pointer shrink-0"
+                                >
+                                    Sign out
+                                </button>
+                                <Link
+                                    href="/settings"
+                                    aria-label="Settings"
+                                    title="Settings"
+                                    className={`w-[34px] h-[34px] flex items-center justify-center border rounded-lg transition-colors duration-150 shrink-0 ${
+                                        pathname.startsWith('/settings')
+                                            ? 'border-text-primary text-text-primary'
+                                            : 'border-border-muted text-navbar-text hover:border-text-muted'
+                                    }`}
+                                >
+                                    <Settings size={16} />
+                                </Link>
+                            </div>
+                        </>
                     )}
                     <ThemeToggle />
                 </div>

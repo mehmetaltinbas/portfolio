@@ -9,6 +9,7 @@ import { ButtonSize } from '@/enums/button-size.enum';
 import { ButtonVariant } from '@/enums/button-variant.enum';
 import { useAppSelector } from '@/store/hooks';
 import { ContentMediaUploadConfig } from '@/types/content-media-upload-config.interface';
+import { captureVideoPoster } from '@/utils/capture-video-poster.util';
 import { uploadContentImage, uploadContentVideo } from '@/utils/upload-content-media.util';
 import { Editor, useEditorState } from '@tiptap/react';
 import {
@@ -90,12 +91,25 @@ export default function EditorToolbar({
         setVideoUploadProgress(0);
         try {
             const url = await uploadContentVideo(media, file, setVideoUploadProgress);
-            editor.chain().focus().setVideo({ src: url }).run();
+            const poster = await uploadVideoPoster(file);
+            editor.chain().focus().setVideo({ src: url, poster }).run();
         } catch (error) {
             alert(error instanceof Error ? error.message : 'Error uploading video');
         } finally {
             setVideoUploadProgress(null);
             if (videoInputRef.current) videoInputRef.current.value = '';
+        }
+    }
+
+    /** Best effort: a video without a preview image still works, so failures are swallowed. */
+    async function uploadVideoPoster(file: File): Promise<string | null> {
+        const posterFile = await captureVideoPoster(file);
+        if (!posterFile) return null;
+
+        try {
+            return await uploadContentImage(media, posterFile);
+        } catch {
+            return null;
         }
     }
 

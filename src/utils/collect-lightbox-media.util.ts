@@ -22,8 +22,9 @@ function toMediaItem(element: Element): LightboxMediaItem | null {
     }
 
     if (element.matches('.tiptap-video')) {
-        const src = element.querySelector('video')?.getAttribute('src');
-        return src ? { kind: LightboxMediaKind.VIDEO, src } : null;
+        const video = element.querySelector('video');
+        const src = video?.getAttribute('src');
+        return src ? { kind: LightboxMediaKind.VIDEO, src, poster: video?.getAttribute('poster') ?? undefined } : null;
     }
 
     const src = element.querySelector('iframe')?.getAttribute('src');

@@ -137,6 +137,7 @@ export function MediaLightbox({
                     {item.kind === LightboxMediaKind.VIDEO && (
                         <video
                             src={item.src}
+                            poster={item.poster}
                             controls
                             autoPlay
                             playsInline

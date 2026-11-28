@@ -3,7 +3,7 @@ import { mergeAttributes, Node } from '@tiptap/core';
 declare module '@tiptap/core' {
     interface Commands<ReturnType> {
         video: {
-            setVideo: (options: { src: string }) => ReturnType;
+            setVideo: (options: { src: string; poster?: string | null }) => ReturnType;
         };
     }
 }
@@ -25,7 +25,11 @@ export const Video = Node.create<{ controls: boolean }>({
 
     addAttributes() {
         return {
-            src: { default: null },
+            // Strip the preview-frame fragment added in renderHTML, so it never
+            // ends up stored as part of the URL.
+            src: { default: null, parseHTML: (element) => element.getAttribute('src')?.split('#')[0] ?? null },
+            // Still frame captured at upload time, shown before playback starts.
+            poster: { default: null },
         };
     },
 
@@ -34,12 +38,18 @@ export const Video = Node.create<{ controls: boolean }>({
     },
 
     renderHTML({ HTMLAttributes }) {
+        const { src, poster } = HTMLAttributes as { src?: string | null; poster?: string | null };
+
         return [
             'div',
             { class: 'tiptap-video' },
             [
                 'video',
                 mergeAttributes(HTMLAttributes, {
+                    // Videos uploaded before posters existed have none. The media
+                    // fragment makes browsers that otherwise stay black until play
+                    // (notably iOS Safari) load and show the first frame instead.
+                    src: !poster && src ? `${src}#t=0.001` : src,
                     preload: 'metadata',
                     playsinline: 'true',
                     ...(this.options.controls ? { controls: 'true' } : {}),
