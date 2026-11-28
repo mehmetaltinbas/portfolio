@@ -46,7 +46,7 @@ export function CreateSkillForm({
     }
 
     return (
-        <div className="flex justify-center mt-4">
+        <div className="flex justify-start mb-6">
             <Button onClick={() => setIsDialogOpen(true)} variant={ButtonVariant.PRIMARY} disabled={isSaving}>
                 + Add Skill
             </Button>
